@@ -115,8 +115,8 @@ export default function Cv() {
         description="Upload CV dalam PDF, AI memisahkan pendidikan, pengalaman, dan skill. Kamu bisa membetulkan hasilnya sebelum disimpan."
       />
 
-      {failure && <div role="alert" className="mb-4 rounded-xl border p-4 text-sm">{failure.message}
-        {!failure.terminal && <Button variant="outline" className="ml-3" onClick={()=>void reconnect()}>Sambung lagi</Button>}
+      {failure && <div role="alert" className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border p-4 text-sm"><span className="min-w-0 basis-60 grow">{failure.message}</span>
+        {!failure.terminal && <Button variant="outline" onClick={()=>void reconnect()}>Sambung lagi</Button>}
         {failure.id && failure.terminal && <Button variant="ghost" onClick={()=>void dismissCv(failure.id!).then(()=>setFailure(null)).catch((e)=>toast.error(e.message))}>Abaikan hasil</Button>}
       </div>}
       {checking ? <CvSkeleton /> : processing ? (
@@ -436,10 +436,12 @@ function ReviewCard({
             <section className="rounded-xl border border-dashed bg-warn-soft/50 p-3.5">
               <h3 className="text-sm font-medium">Belum cocok dengan katalog skill</h3>
               <p className="mt-0.5 text-[13px] text-muted-foreground">Cocokkan ke katalog, tambahkan sebagai skill pribadi, atau abaikan jika hasil bacaan salah. Skill pribadi belum dihitung dalam skor kecocokan.</p>
-              <ul className="mt-3 grid gap-2">
+              {/* Sized by the card, not the viewport: this column is narrow on desktop too. */}
+              <ul className="@container mt-3 grid gap-3">
                 {review.unknown.map((raw) => (
-                  <li key={raw} className="flex flex-wrap items-center gap-2 text-sm">
-                    <span className="mr-auto font-medium">“{raw}”</span>
+                  <li key={raw} className="grid gap-1.5 text-sm @lg:grid-cols-[minmax(0,1fr)_auto] @lg:items-center @lg:gap-3">
+                    <span className="min-w-0 font-medium wrap-break-word">“{raw}”</span>
+                    <div className="flex flex-wrap items-center gap-2">
                     <SkillPicker
                       skills={skills}
                       selected={new Set(review.skills.keys())}
@@ -460,6 +462,7 @@ function ReviewCard({
                     <Button size="sm" variant="ghost" onClick={() => update({ unknown: review.unknown.filter((u) => u !== raw) })}>
                       Abaikan
                     </Button>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -609,7 +612,7 @@ function SkillEditor({
         >
           <div className="overflow-hidden">
             <div className="flex flex-wrap items-center gap-2 rounded-xl bg-primary p-3 text-sm text-white">
-              <span className="mr-auto pl-1">Ada perubahan yang belum disimpan.</span>
+              <span className="min-w-0 basis-48 grow pl-1">Ada perubahan yang belum disimpan.</span>
               <Button size="sm" variant="ghost" className="text-white hover:bg-white/10 hover:text-white" onClick={() => {setDraft(initial);setCustomDraft(initialCustom)}} disabled={saving}>
                 Batal
               </Button>

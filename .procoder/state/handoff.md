@@ -1,10 +1,10 @@
 # procoder handoff
 
 <!-- procoder:facts -->
-generated: 2026-11-17T14:10:20Z
+generated: 2026-11-22T15:32:30Z
 branch: master — this is the default branch
-head: d6d64d0
-dirty files: 10
+head: 3088da7
+dirty files: 2
 sprint: none — no backlog yet (`procoder backlog` starts one)
 open tasks: none
 unlearned lessons: none — no ledger at .procoder/github/LESSONS.md
